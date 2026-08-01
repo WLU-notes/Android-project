@@ -32,14 +32,14 @@ Because each track owns different packages / different files, merge conflicts ar
 
 ### Technology choices (Java-friendly)
 
-| Concern         | Choice                                     | Why                                                                                            |
-| --------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| UI              | Fragments + XML layouts + **ViewBinding**  | Matches the existing repo; ViewBinding removes `findViewById` boilerplate.                     |
-| Navigation      | **Navigation Component** (`nav_graph.xml`) | XML-based, works cleanly with Java + Fragments.                                                |
-| DI              | **Hilt**                                   | Fully supports Java annotations (`@AndroidEntryPoint`, `@Inject`, `@HiltViewModel`).           |
-| Async           | **Executors + LiveData** (+ WorkManager)   | No Kotlin coroutines. Room DAOs return `LiveData<T>`; writes run on `Executors.newSingleThreadExecutor()`. |
-| State to UI     | `LiveData<UiState>` in each ViewModel      | Fragments observe with `viewLifecycleOwner`.                                                   |
-| `Result<T>`     | Abstract class with `Success/Error/Loading` subclasses | Java 11 has no sealed classes; the abstract-class pattern is the standard workaround. |
+| Concern     | Choice                                                 | Why                                                                                                        |
+| ----------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| UI          | Fragments + XML layouts + **ViewBinding**              | Matches the existing repo; ViewBinding removes `findViewById` boilerplate.                                 |
+| Navigation  | **Navigation Component** (`nav_graph.xml`)             | XML-based, works cleanly with Java + Fragments.                                                            |
+| DI          | **Hilt**                                               | Fully supports Java annotations (`@AndroidEntryPoint`, `@Inject`, `@HiltViewModel`).                       |
+| Async       | **Executors + LiveData** (+ WorkManager)               | No Kotlin coroutines. Room DAOs return `LiveData<T>`; writes run on `Executors.newSingleThreadExecutor()`. |
+| State to UI | `LiveData<UiState>` in each ViewModel                  | Fragments observe with `viewLifecycleOwner`.                                                               |
+| `Result<T>` | Abstract class with `Success/Error/Loading` subclasses | Java 11 has no sealed classes; the abstract-class pattern is the standard workaround.                      |
 
 ---
 
